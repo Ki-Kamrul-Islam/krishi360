@@ -11,4 +11,12 @@ db.version(1).stores({
   // Who changed what, with before/after snapshots.
   auditLogs: 'id, farmId, entity, entityId, createdAt',
 });
-// Later phases add tables with db.version(2).stores({...}) etc.
+// Phase 02: land, plots, crop cycles and their activity timeline.
+// (Tables not listed here keep their v1 definition.)
+db.version(2).stores({
+  lands: 'id, farmId, updatedAt, deletedAt',
+  plots: 'id, farmId, landId, deletedAt',
+  cropCycles: 'id, farmId, landId, plotId, status, season, deletedAt',
+  activities: 'id, farmId, cropCycleId, landId, date, status, deletedAt',
+});
+// Later phases add tables with db.version(3).stores({...}) etc.

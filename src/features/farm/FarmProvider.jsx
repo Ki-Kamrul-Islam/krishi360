@@ -32,7 +32,7 @@ export function FarmProvider({ children }) {
 
   const createFarm = useCallback(
     async (data) => {
-      const rec = await farmRepo.create({ ...data, unitFactors: DEFAULT_UNIT_FACTORS });
+      const rec = await farmRepo.create({ ...data, unitFactors: DEFAULT_UNIT_FACTORS, areaUnit: 'decimal' });
       selectFarm(rec.id);
       return rec;
     },

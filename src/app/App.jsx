@@ -7,6 +7,10 @@ import { useFarm } from '../features/farm/FarmProvider';
 import FarmSetupPage from '../features/farm/FarmSetupPage';
 import DashboardPage from '../features/dashboard/DashboardPage';
 import ModulePlaceholder from '../features/placeholder/ModulePlaceholder';
+import LandsPage from '../features/land/LandsPage';
+import LandDetailPage from '../features/land/LandDetailPage';
+import CropsPage from '../features/crops/CropsPage';
+import CropDetailPage from '../features/crops/CropDetailPage';
 import LanguagePage from '../features/settings/LanguagePage';
 import ThemePage from '../features/settings/ThemePage';
 import FarmSettingsPage from '../features/settings/FarmSettingsPage';
@@ -15,6 +19,8 @@ import { useI18n } from '../i18n/I18nProvider';
 // Pages that are actually built. Everything else in nav shows an honest placeholder.
 const IMPLEMENTED = {
   '/dashboard': DashboardPage,
+  '/land': LandsPage,
+  '/crops': CropsPage,
   '/settings/language': LanguagePage,
   '/settings/theme': ThemePage,
   '/settings/farm': FarmSettingsPage,
@@ -49,6 +55,8 @@ export default function App() {
             const Page = IMPLEMENTED[item.path] || ModulePlaceholder;
             return <Route key={item.path} path={item.path.slice(1)} element={<Page />} />;
           })}
+          <Route path="land/:id" element={<LandDetailPage />} />
+          <Route path="crops/:id" element={<CropDetailPage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

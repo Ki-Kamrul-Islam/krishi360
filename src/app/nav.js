@@ -71,4 +71,6 @@ export const NAV = [
 
 export const ALL_ITEMS = NAV.flatMap((g) => g.items.map((item) => ({ ...item, group: g.key })));
 
-export const findNav = (pathname) => ALL_ITEMS.find((i) => i.path === pathname) || null;
+// Also matches detail pages such as /land/abc123 -> the Land item.
+export const findNav = (pathname) =>
+  ALL_ITEMS.find((i) => pathname === i.path || pathname.startsWith(`${i.path}/`)) || null;

@@ -1,10 +1,14 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import en from './en';
 import bn from './bn';
+import enFarm from './en.farm';
+import bnFarm from './bn.farm';
 import { formatTaka } from '../utils/money';
+import { parseDay } from '../utils/dates';
 
 const KEY = 'krishi360.lang';
-const DICT = { en, bn };
+// Later files override earlier ones, so a phase can refine a string.
+const DICT = { en: { ...en, ...enFarm }, bn: { ...bn, ...bnFarm } };
 const Ctx = createContext(null);
 
 export function I18nProvider({ children }) {
@@ -41,6 +45,8 @@ export function I18nProvider({ children }) {
       number: (n, opts) => new Intl.NumberFormat(locale, opts).format(n),
       money: (paisa) => formatTaka(paisa, locale),
       date: (d) => new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(d)),
+      // For date-only values stored as "YYYY-MM-DD".
+      day: (d) => (d ? new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(parseDay(d)) : '—'),
     };
     return { lang, setLang, t, locale, fmt };
   }, [lang, setLang]);
