@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Fallbacks; ThemeProvider overwrites these at startup. */
+  --c-primary: 22 163 74;
+  --c-secondary: 101 163 13;
+  --c-accent: 245 158 11;
+  --c-sidebar: 20 83 45;
+  --c-sidebar-text: 255 255 255;
+  --c-bg: 246 248 245;
+  --c-card: 255 255 255;
+  --c-text: 31 41 55;
+  --c-border: 226 232 224;
+  --c-muted: 107 114 128;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-surface text-ink antialiased;
+  font-family: 'Noto Sans Bengali', 'Hind Siliguri', 'Kalpurush', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+input[type='color'] {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
