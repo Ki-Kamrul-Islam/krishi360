@@ -19,4 +19,12 @@ db.version(2).stores({
   cropCycles: 'id, farmId, landId, plotId, status, season, deletedAt',
   activities: 'id, farmId, cropCycleId, landId, date, status, deletedAt',
 });
-// Later phases add tables with db.version(3).stores({...}) etc.
+// Phase 03: materials (seeds / fertilizers / pesticides) with a stock ledger,
+// soil tests and crop monitoring. stockTx is the single source of truth for stock levels.
+db.version(3).stores({
+  materials: 'id, farmId, kind, deletedAt',
+  stockTx: 'id, farmId, materialId, refId, date, deletedAt',
+  soilTests: 'id, farmId, landId, date, deletedAt',
+  monitorings: 'id, farmId, cropCycleId, date, deletedAt',
+});
+// Later phases add tables with db.version(4).stores({...}) etc.

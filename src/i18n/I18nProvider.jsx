@@ -3,12 +3,14 @@ import en from './en';
 import bn from './bn';
 import enFarm from './en.farm';
 import bnFarm from './bn.farm';
+import enP3 from './en.p3';
+import bnP3 from './bn.p3';
 import { formatTaka } from '../utils/money';
 import { parseDay } from '../utils/dates';
 
 const KEY = 'krishi360.lang';
 // Later files override earlier ones, so a phase can refine a string.
-const DICT = { en: { ...en, ...enFarm }, bn: { ...bn, ...bnFarm } };
+const DICT = { en: { ...en, ...enFarm, ...enP3 }, bn: { ...bn, ...bnFarm, ...bnP3 } };
 const Ctx = createContext(null);
 
 export function I18nProvider({ children }) {

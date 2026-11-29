@@ -11,6 +11,9 @@ import LandsPage from '../features/land/LandsPage';
 import LandDetailPage from '../features/land/LandDetailPage';
 import CropsPage from '../features/crops/CropsPage';
 import CropDetailPage from '../features/crops/CropDetailPage';
+import MaterialsPage from '../features/materials/MaterialsPage';
+import IrrigationPage from '../features/irrigation/IrrigationPage';
+import SoilPage from '../features/soil/SoilPage';
 import LanguagePage from '../features/settings/LanguagePage';
 import ThemePage from '../features/settings/ThemePage';
 import FarmSettingsPage from '../features/settings/FarmSettingsPage';
@@ -21,6 +24,11 @@ const IMPLEMENTED = {
   '/dashboard': DashboardPage,
   '/land': LandsPage,
   '/crops': CropsPage,
+  '/seeds': () => <MaterialsPage kind="seed" />,
+  '/fertilizers': () => <MaterialsPage kind="fertilizer" />,
+  '/pesticides': () => <MaterialsPage kind="pesticide" />,
+  '/irrigation': IrrigationPage,
+  '/soil': SoilPage,
   '/settings/language': LanguagePage,
   '/settings/theme': ThemePage,
   '/settings/farm': FarmSettingsPage,
